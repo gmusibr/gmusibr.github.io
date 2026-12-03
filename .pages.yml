@@ -1,0 +1,17 @@
+# Painel de edição (Pages CMS: app.pagescms.org). Cada página abre como código HTML.
+media:
+  input: img
+  output: /img
+content:
+  - { name: eventos, label: "Eventos (PT)", type: file, path: index.html, format: code }
+  - { name: clubs, label: "Clubs & festivais (PT)", type: file, path: clubs.html, format: code }
+  - { name: m8, label: "M_8 Soluções (PT)", type: file, path: m8.html, format: code }
+  - { name: avaliar, label: "Avaliar (PT)", type: file, path: avaliar.html, format: code }
+  - { name: repertorio, label: "Repertório (PT)", type: file, path: repertorio.html, format: code }
+  - { name: eventos-en, label: "Eventos (EN)", type: file, path: en/index.html, format: code }
+  - { name: clubs-en, label: "Clubs & festivais (EN)", type: file, path: en/clubs.html, format: code }
+  - { name: m8-en, label: "M_8 (EN)", type: file, path: en/m8.html, format: code }
+  - { name: eventos-es, label: "Eventos (ES)", type: file, path: es/index.html, format: code }
+  - { name: clubs-es, label: "Clubs & festivais (ES)", type: file, path: es/clubs.html, format: code }
+  - { name: m8-es, label: "M_8 (ES)", type: file, path: es/m8.html, format: code }
+  - { name: estilo, label: "Visual (cores e fontes)", type: file, path: style.css, format: code }

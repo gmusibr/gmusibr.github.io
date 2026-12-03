@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repertório do seu evento — Gabriel Musi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Gabriel Musi é DJ desde 2012. Open format para casamentos, aniversários e eventos corporativos em Campinas e todo o Brasil. Ouça o repertório e peça seu orçamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel Musi — Sinta a música em sua alma">
+<meta property="og:description" content="DJ para casamentos, aniversários e eventos corporativos. Groove, soul, house e brasilidades.">
+<meta property="og:image" content="https://gmusibr.github.io/img/musi-hero.webp">
+<meta name="theme-color" content="#16110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2316110f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f26b6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<main class="wrap" style="max-width:760px;padding-top:56px;padding-bottom:80px">
+  <a href="index.html"><img src="img/logo-musi.svg" alt="Gabriel Musi" width="160" height="44" style="height:44px;width:auto"></a>
+  <h1 style="font-size:clamp(40px,7vw,64px);margin:36px 0 16px">Repertório</h1>
+  <p class="lead">Conte o que não pode faltar (e o que não pode tocar). O resto a gente acerta numa conversa rápida.</p>
+  <div class="card" style="margin-top:32px">
+    <form id="rep" novalidate>
+      <label>Seu nome*<input name="nome" required autocomplete="name"></label>
+      <label>Data do evento*<input type="date" name="data" required></label>
+      <label class="full">Estilos que combinam com a festa<input name="estilos" placeholder="Ex.: MPB, anos 80, house, sertanejo só no fim"></label>
+      <label class="full">Músicas obrigatórias<textarea name="obrigatorias" placeholder="Artista – música, uma por linha"></textarea></label>
+      <label class="full">Não tocar de jeito nenhum<textarea name="proibidas"></textarea></label>
+      <label class="full">Momentos especiais e horários<textarea name="momentos" placeholder="Entrada, valsa, bolo, homenagens, saída… com a música de cada um"></textarea></label>
+      <label class="full">Observações<textarea name="obs"></textarea></label>
+      <div class="full actions"><button class="btn wa" type="submit">Enviar pelo WhatsApp</button><span id="rep-err" role="alert" style="font-weight:700"></span></div>
+    </form>
+  </div>
+</main>
+<script>
+const f = document.getElementById('rep'), err = document.getElementById('rep-err');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!f.nome.value.trim() || !f.data.value) { err.textContent = 'Preencha nome e data.'; return; }
+  const v = n => f[n].value.trim();
+  const m = [`Repertório do evento`, `Nome: ${v('nome')}`, `Data: ${v('data').split('-').reverse().join('/')}`,
+    v('estilos') && `Estilos: ${v('estilos')}`, v('obrigatorias') && `Obrigatórias:\n${v('obrigatorias')}`,
+    v('proibidas') && `Não tocar:\n${v('proibidas')}`, v('momentos') && `Momentos:\n${v('momentos')}`, v('obs') && `Obs.: ${v('obs')}`
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/5519993069898?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>

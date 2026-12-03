@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avalie seu evento — Gabriel Musi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Gabriel Musi é DJ desde 2012. Open format para casamentos, aniversários e eventos corporativos em Campinas e todo o Brasil. Ouça o repertório e peça seu orçamento pelo WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Gabriel Musi — Sinta a música em sua alma">
+<meta property="og:description" content="DJ para casamentos, aniversários e eventos corporativos. Groove, soul, house e brasilidades.">
+<meta property="og:image" content="https://gmusibr.github.io/img/musi-hero.webp">
+<meta name="theme-color" content="#16110f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2316110f'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%23f26b6b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=12">
+</head>
+<body>
+<div class="stripe" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<main class="wrap" style="max-width:720px;padding-top:56px;padding-bottom:80px">
+  <a href="index.html"><img src="img/logo-musi.svg" alt="Gabriel Musi" width="160" height="44" style="height:44px;width:auto"></a>
+  <h1 style="font-size:clamp(40px,7vw,64px);margin:36px 0 16px">Obrigado pela festa!</h1>
+  <p class="lead">Sua opinião ajuda outras pessoas a escolherem o DJ do evento delas. Leva 1 minuto.</p>
+
+  <div class="card" style="margin-top:36px">
+    <p class="label">Passo 1</p>
+    <h3>Avalie no Google</h3>
+    <p class="mute">Dê as estrelas e escreva uma frase sobre a festa.</p>
+    <a class="btn fill" id="google" href="https://g.page/r/CY3By9nWA77rECE/review" target="_blank" rel="noopener">Avaliar no Google ★★★★★</a>
+  </div>
+
+  <div class="card" style="margin-top:20px">
+    <p class="label">Passo 2 · opcional</p>
+    <h3>Deixe um depoimento para o site</h3>
+    <form id="depo" novalidate style="margin-top:10px">
+      <label>Seu nome*<input name="nome" required autocomplete="name"></label>
+      <label>Evento*
+        <select name="evento" required><option value="">Escolha</option><option>Casamento</option><option>Aniversário</option><option>Corporativo</option><option>Club / festa</option><option>Outro</option></select>
+      </label>
+      <label>Cidade e mês<input name="quando" placeholder="Ex.: Campinas, out/2026"></label>
+      <label>Nota (1 a 5)<input type="number" name="nota" min="1" max="5" value="5" inputmode="numeric"></label>
+      <label class="full">Seu depoimento*<textarea name="texto" required placeholder="Como foi a pista? O que você mais gostou?"></textarea></label>
+      <label class="full" style="display:flex;gap:10px;align-items:flex-start;font-weight:400"><input type="checkbox" name="ok" style="width:auto;margin-top:5px"> Autorizo publicar este depoimento com meu nome e tipo de evento no site e nas redes do Gabriel Musi.</label>
+      <div class="full actions"><button class="btn wa" type="submit">Enviar pelo WhatsApp</button><span id="depo-err" role="alert" style="font-weight:700"></span></div>
+    </form>
+  </div>
+</main>
+<script>
+const f = document.getElementById('depo'), err = document.getElementById('depo-err');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!f.nome.value.trim() || !f.evento.value || !f.texto.value.trim()) { err.textContent = 'Preencha nome, evento e depoimento.'; return; }
+  const m = [`Depoimento para o site do Gabriel Musi`, `Nome: ${f.nome.value.trim()}`, `Evento: ${f.evento.value}`,
+    f.quando.value.trim() && `Quando: ${f.quando.value.trim()}`, `Nota: ${f.nota.value}/5`, `Depoimento: ${f.texto.value.trim()}`,
+    `Autoriza publicar: ${f.ok.checked ? 'sim' : 'não'}`].filter(Boolean).join('\n');
+  window.open(`https://wa.me/5519993069898?text=${encodeURIComponent(m)}`, '_blank', 'noopener');
+});
+</script>
+</body>
+</html>
